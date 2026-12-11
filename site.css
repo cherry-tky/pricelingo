@@ -82,9 +82,9 @@ footer a {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.35fr .65fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr);
   align-items: center;
-  gap: 90px;
+  gap: clamp(24px, 5vw, 70px);
   min-height: 570px;
   padding: 70px;
   border-radius: 30px;
@@ -138,46 +138,42 @@ h1 {
   background: #fff;
 }
 
-.conversion-card {
+.demo {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 28px);
   color: #173b31;
-  background: #fff;
+  background: white;
   border-radius: 18px;
   box-shadow: 0 30px 65px rgba(0,0,0,.22);
-  transform: rotate(-3deg);
 }
-
-.card-head,
-.card-body {
-  padding: 20px;
-}
-
-.card-head {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #e5eee9;
-}
-
-.source,
-.rate {
-  color: #71847d;
-}
-
-.result {
-  margin: 5px 0;
-  color: #08765a;
-  font-size: 42px;
-  font-weight: 700;
-}
-
-button {
-  margin-top: 20px;
-  padding: 9px 13px;
+.demo h2, .demo h3 { margin: 0; line-height: 1.2; }
+.demo > p { font-size: .9rem; line-height: 1.45; }
+.demo-shops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.demo button, .demo select {
+  padding: 8px 10px;
   border: 1px solid #cbdad4;
   border-radius: 8px;
   color: #173b31;
-  background: #fff;
+  background: white;
+  font: inherit;
+  cursor: pointer;
 }
-
+.demo-shops button { text-align: left; user-select: text; }
+.demo-shops small, .demo-shops strong { display: block; }
+.demo-shops small { color: #526960; }
+.demo-shops strong { font-size: 1.15rem; }
+.demo-shops [aria-pressed="true"] { border-color: #08765a; background: #e8f6ef; }
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 16px 0 10px; }
+.demo-controls label { font-size: .85rem; }
+#demo-result { color: #08765a; font-size: 1.65rem; font-weight: 700; }
+#demo-pin { color: white; background: #08765a; }
+.demo-rate { margin-bottom: 0; color: #526960; }
+#demo-pins { margin-top: 16px; padding-top: 14px; border-top: 1px solid #d8e8e1; }
+#demo-pins h3 { font-size: 1rem; }
+#demo-pins ul { padding-left: 20px; margin: 8px 0; }
+#delivery-option, #demo-pins li { font-size: .88rem; }
+#demo-difference { font-weight: 700; margin-bottom: 0; }
+.demo :focus-visible { outline: 3px solid #0754aa; outline-offset: 2px; }
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -317,11 +313,12 @@ footer {
     font-size: 52px;
   }
 
-  .conversion-card {
-    transform: none;
-  }
-
   .faq .section-heading {
     grid-column: auto;
   }
+}
+@media (max-width: 420px) {
+  .hero { padding: 26px 15px; }
+  h1 { font-size: clamp(36px, 10vw, 48px); }
+  .demo { padding: 15px; }
 }
